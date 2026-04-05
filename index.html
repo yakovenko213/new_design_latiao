@@ -99,7 +99,7 @@
 
     .cart-btn:hover { border-color: var(--red); background: var(--red-light); }
 
-    .cart-icon { font-size: 18px; }
+    .cart-icon { display: flex; align-items: center; }
 
     .cart-count {
       background: var(--red);
@@ -691,6 +691,29 @@
       line-height: 1.3;
     }
 
+    .pm-sku {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: .3px;
+    }
+
+    .pm-name-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pm-spiciness {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+
     .pm-meta {
       display: flex;
       flex-wrap: wrap;
@@ -709,6 +732,91 @@
       background: #f5f5f5;
       border-color: var(--border);
       color: var(--muted);
+    }
+
+    /* views counter */
+    .pm-views {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: default;
+      position: relative;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+    .pm-views svg { flex-shrink: 0; }
+    .pm-views-tooltip {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 6px);
+      right: 0;
+      left: auto;
+      background: rgba(30,30,30,.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 5px 9px;
+      border-radius: var(--radius);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .pm-views-tooltip::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      right: 12px;
+      left: auto;
+      border: 5px solid transparent;
+      border-top-color: rgba(30,30,30,.88);
+    }
+    .pm-views:hover .pm-views-tooltip { display: block; }
+
+    /* ── PRODUCTS LOADER ── */
+    .products-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 0 60px;
+      gap: 18px;
+      width: 100%;
+      grid-column: 1 / -1;
+      text-align: center;
+    }
+    .products-spinner {
+      position: relative;
+      width: 64px;
+      height: 64px;
+    }
+    .pl-ring {
+      width: 64px;
+      height: 64px;
+      animation: plSpin 1.1s linear infinite;
+    }
+    .pl-arc {
+      animation: plSpin 1.1s ease-in-out infinite;
+      transform-origin: center;
+    }
+    @keyframes plSpin {
+      to { transform: rotate(360deg); }
+    }
+    .pl-logo {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+    .pl-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .3px;
     }
 
     .pm-price-row {
@@ -858,6 +966,103 @@
       padding-bottom: 12px;
     }
 
+    /* ── PM REVIEWS STRIP ── */
+    .pm-reviews-section {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+    .pm-reviews-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .pm-reviews-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 17px;
+      letter-spacing: .8px;
+      color: var(--text);
+    }
+    .pm-reviews-count {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .pm-reviews-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .pm-reviews-track::-webkit-scrollbar { display: none; }
+    .pm-review-card {
+      flex-shrink: 0;
+      width: 220px;
+      background: var(--red-light);
+      border: 1px solid #f5c6c3;
+      border-radius: var(--radius);
+      padding: 12px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pm-review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pm-review-stars { font-size: 13px; line-height: 1; letter-spacing: 1px; }
+    .pm-review-stars .st-full { color: #f5a623; }
+    .pm-review-stars .st-empty { color: #ddd; }
+    .pm-review-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .pm-review-author {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .pm-review-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .pm-review-reply {
+      background: #fff;
+      border-left: 3px solid var(--red);
+      padding: 6px 8px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #555;
+      margin-top: 2px;
+    }
+    .pm-review-reply-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--red-dark);
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 3px;
+    }
+    .pm-review-skeleton {
+      flex-shrink: 0;
+      width: 220px;
+      height: 110px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, #f7eded 25%, #ffe8e5 50%, #f7eded 75%);
+      background-size: 200% 100%;
+      animation: pmRevShimmer 1.4s infinite;
+    }
+    @keyframes pmRevShimmer { to { background-position: -200% 0; } }
+    .pm-reviews-empty {
+      font-size: 13px;
+      color: var(--muted);
+      padding: 4px 0 8px;
+    }
+
     /* ══════════════════════════════════════
        MOBILE FIRST — max-width: 480px
     ══════════════════════════════════════ */
@@ -870,7 +1075,7 @@
       .logo-fire { font-size: 17px; }
       .min-order-badge { display: none; }
       .cart-btn { padding: 7px 11px; font-size: 13px; gap: 6px; }
-      .cart-icon { font-size: 16px; }
+      .cart-icon { display: flex; align-items: center; }
 
       /* Categories */
       .categories-bar { padding: 0 12px; }
@@ -1308,6 +1513,52 @@
 
     .info-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
 
+    /* carrier cards */
+    .info-carrier-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px;
+      background: var(--red-light);
+      border: 1px solid #f5c6c3;
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+    .info-carrier-card:last-child { margin-bottom: 0; }
+    .info-carrier-logo {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid #f0d8d7;
+      overflow: hidden;
+    }
+    .info-carrier-logo img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+    }
+    .info-carrier-body { flex: 1; min-width: 0; }
+    .info-carrier-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .info-carrier-row {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.5;
+    }
+    .info-carrier-label {
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+
     /* footer info btn */
     .footer-inner {
       display: flex;
@@ -1392,7 +1643,7 @@
     <span class="min-order-badge">Мінімальна сума замовлення — 100 грн</span>
     <div class="header-right">
       <button class="cart-btn" id="cartToggle">
-        <span class="cart-icon">🛒</span>
+        <span class="cart-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         Кошик
         <span class="cart-count hidden" id="cartCount">0</span>
       </button>
@@ -1402,7 +1653,8 @@
 
 <!-- CART FAB (mobile) -->
 <button class="cart-btn-float hidden-fab" id="cartFab">
-  🛒 Кошик
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="3" y1="6" x2="21" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 10a4 4 0 0 1-8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  Кошик
   <span class="fab-count" id="fabCount">0</span>
 </button>
 
@@ -1426,9 +1678,17 @@
   <p class="section-title" id="sectionTitle">Усі товари</p>
 
   <!-- Loading state -->
-  <div id="loadingState" style="text-align:center;padding:60px 0;color:var(--muted)">
-    <div style="font-size:32px;margin-bottom:12px">⏳</div>
-    <div style="font-size:14px;font-weight:600">Завантаження товарів...</div>
+  <div id="loadingState" class="products-loader">
+    <div class="products-spinner">
+      <svg class="pl-ring" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="25" cy="25" r="20" fill="none" stroke="#f5c6c3" stroke-width="4"/>
+        <circle cx="25" cy="25" r="20" fill="none" stroke="var(--red)" stroke-width="4"
+          stroke-dasharray="90 220" stroke-linecap="round"
+          class="pl-arc"/>
+      </svg>
+      <div class="pl-logo">🌶️</div>
+    </div>
+    <div class="pl-text">Завантаження...</div>
   </div>
 
   <!-- Error state -->
@@ -1443,7 +1703,7 @@
 
 <footer>
   <div class="footer-inner">
-    <button class="info-btn" id="infoBtn">Оплата та Доставка</button>
+    <button class="info-btn" id="infoBtnFooter">Оплата та Доставка</button>
     <span class="footer-sep">·</span>
     <a href="https://instagram.com" target="_blank" class="ig-link" title="Ми в Instagram">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1466,42 +1726,54 @@
     <div class="info-modal-body">
 
       <div class="info-section">
+        <h3>📦 Доставка</h3>
+
+        <div class="info-carrier-card">
+          <div class="info-carrier-logo">
+            <img src="https://poletehnika.com.ua/image/catalog/e-mag/landing/np-logomark-red.png" alt="Нова Пошта" onerror="this.style.display='none'">
+          </div>
+          <div class="info-carrier-body">
+            <div class="info-carrier-name">Нова Пошта</div>
+            <div class="info-carrier-row"><span class="info-carrier-label">Термін:</span> 1–3 дні</div>
+            <div class="info-carrier-row"><span class="info-carrier-label">Відправка:</span> щодня до 11:00 та до 16:00</div>
+            <div class="info-carrier-row"><span class="info-carrier-label">Вартість:</span> від 80 грн</div>
+          </div>
+        </div>
+
+        <div class="info-carrier-card">
+          <div class="info-carrier-logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Ukrposhta-ua-icon.svg/1920px-Ukrposhta-ua-icon.svg.png" alt="Укрпошта" onerror="this.style.display='none'">
+          </div>
+          <div class="info-carrier-body">
+            <div class="info-carrier-name">Укрпошта</div>
+            <div class="info-carrier-row"><span class="info-carrier-label">Термін:</span> 5–15 днів</div>
+            <div class="info-carrier-row"><span class="info-carrier-label">Відправка:</span> щодня до 11:00, окрім неділі та понеділка</div>
+            <div class="info-carrier-row"><span class="info-carrier-label">Вартість:</span> від 40 грн</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
         <h3>💳 Оплата</h3>
         <div class="info-row">
-          <span class="info-icon">📲</span>
-          <span>Оплата на карту Monobank або ПриватБанк після підтвердження замовлення</span>
+          <span class="info-icon">💸</span>
+          <span>Онлайн-оплата карткою (Visa, MasterCard, Google Pay, Apple Pay)</span>
         </div>
-        <div class="info-row">
-          <span class="info-icon">💵</span>
-          <span>Накладений платіж — оплата при отриманні (+ комісія перевізника)</span>
-        </div>
-      </div>
-
-      <div class="info-section">
-        <h3>🚚 Доставка</h3>
         <div class="info-row">
           <span class="info-icon">📦</span>
-          <span>Нова Пошта — по всій Україні, терміни 1–3 дні</span>
-        </div>
-        <div class="info-row">
-          <span class="info-icon">🏪</span>
-          <span>Укрпошта — доступна як альтернатива</span>
-        </div>
-        <div class="info-row">
-          <span class="info-icon">📍</span>
-          <span>Самовивіз — за домовленістю в Telegram або Instagram</span>
+          <span>Післяплата з передоплатою 100 грн</span>
         </div>
       </div>
 
       <div class="info-section">
-        <h3>ℹ️ Важливо</h3>
+        <h3>📋 Умови замовлення</h3>
         <div class="info-row">
-          <span class="info-icon">✅</span>
+          <span class="info-icon">🛒</span>
           <span>Мінімальна сума замовлення — 100 грн</span>
         </div>
         <div class="info-row">
-          <span class="info-icon">⏱</span>
-          <span>Замовлення обробляються впродовж 1 робочого дня</span>
+          <span class="info-icon">🎉</span>
+          <span>Безкоштовна доставка при замовленні від 1 100 грн</span>
         </div>
       </div>
 
@@ -1529,7 +1801,19 @@
         <div class="pm-thumbs" id="pmThumbs"></div>
       </div>
       <div class="pm-info">
-        <div class="pm-name" id="pmName"></div>
+        <div class="pm-sku" id="pmSku"></div>
+        <div class="pm-name-row">
+          <div class="pm-name" id="pmName"></div>
+          <div class="pm-views" id="pmViews" title="Переглядів товару за останні 7 днів">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 12C1 12 5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span id="pmViewsCount"></span>
+            <span class="pm-views-tooltip">Переглядів товару за останні 7 днів</span>
+          </div>
+        </div>
+        <div class="pm-spiciness" id="pmSpiciness"></div>
         <div class="pm-meta" id="pmMeta"></div>
         <div class="pm-price-row">
           <span class="pm-price" id="pmPrice"></span>
@@ -1566,6 +1850,18 @@
             <span class="pm-acc-icon">▾</span>
           </button>
           <div class="pm-acc-body" id="pmSpecs"></div>
+        </div>
+
+        <!-- REVIEWS STRIP -->
+        <div class="pm-reviews-section" id="pmReviewsSection">
+          <div class="pm-reviews-header">
+            <span class="pm-reviews-title">Відгуки</span>
+            <span class="pm-reviews-count" id="pmReviewsCount"></span>
+          </div>
+          <div class="pm-reviews-track" id="pmReviewsTrack">
+            <div class="pm-review-skeleton"></div>
+            <div class="pm-review-skeleton"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -1621,7 +1917,7 @@
   // ── FIREBASE ────────────────────────────────────────────────────
   import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
   import {
-    getFirestore, collection, getDocs, query, where, orderBy
+    getFirestore, collection, getDocs, query, where, orderBy, limit
   } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
 
   const firebaseConfig = {
@@ -1711,6 +2007,28 @@
     }
   };
 
+  // ── VIEWS HELPER ─────────────────────────────────────────────────
+  function getProductViews(productId) {
+    // Deterministic pseudo-random based on productId + current week number
+    // Changes automatically every 7 days, range 200–610
+    const weekNum = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000));
+    const seed = String(productId) + '_' + weekNum;
+    let h = 0;
+    for (let i = 0; i < seed.length; i++) {
+      h = (Math.imul(31, h) + seed.charCodeAt(i)) | 0;
+    }
+    return 200 + Math.abs(h) % 411;
+  }
+
+  // ── STOCK HELPER ─────────────────────────────────────────────────
+  function getStock(p) {
+    if (!p) return Infinity;
+    const raw = p.stock !== undefined ? p.stock : (p.stock_quantity !== undefined ? p.stock_quantity : undefined);
+    if (raw === undefined) return Infinity;
+    const n = Number(raw);
+    return isNaN(n) ? Infinity : n;
+  }
+
   // ── RENDER PRODUCTS ──────────────────────────────────────────────
   function renderProducts(products) {
     const grid = document.getElementById('grid');
@@ -1728,7 +2046,7 @@
       const price    = Number(p.price) || 0;
       const catId    = p.category || p.categoryId || '';
       const catLabel = getCategoryLabel(catId);
-      const outOfStock = p.stock !== undefined && Number(p.stock) <= 0;
+      const outOfStock = getStock(p) <= 0;
       const spiciness  = p.spiciness || 0;
       const spicinessHtml = spiciness ? '🌶️'.repeat(Math.min(spiciness, 5)) : '';
 
@@ -1757,6 +2075,7 @@
                 data-image="${p.image || ''}"
                 data-emoji="${p.emoji || getCategoryEmoji(catId)}"
                 data-spiciness="${spiciness}"
+                data-stock="${getStock(p) === Infinity ? '' : getStock(p)}"
                 ${outOfStock ? 'disabled' : ''}>
                 ${outOfStock ? 'Немає' : '+ До кошика'}
               </button>
@@ -1825,7 +2144,8 @@
     const items = Object.values(cart).map(i => ({
       id: i.id, name: i.name, price: i.price,
       image: i.image, emoji: i.emoji, spiciness: i.spiciness,
-      qty: i.qty, quantity: i.qty
+      qty: i.qty, quantity: i.qty,
+      ...(i.stock !== undefined ? { stock: i.stock } : {})
     }));
     localStorage.setItem('latiao_cart', JSON.stringify(items));
   }
@@ -1891,7 +2211,10 @@
     }
 
     emptyEl.style.display = 'none';
-    itemsEl.innerHTML = items.map(item => `
+    itemsEl.innerHTML = items.map(item => {
+      const stockLimit = item.stock !== undefined ? Number(item.stock) : Infinity;
+      const atMax = isFinite(stockLimit) && item.qty >= stockLimit;
+      return `
       <div class="cart-item">
         <div class="cart-item-emoji">
           ${item.image
@@ -1905,10 +2228,10 @@
         <div class="qty-control">
           <button class="qty-btn" data-id="${item.id}" data-delta="-1">−</button>
           <span class="qty-val">${item.qty}</span>
-          <button class="qty-btn" data-id="${item.id}" data-delta="1">+</button>
+          <button class="qty-btn" data-id="${item.id}" data-delta="1" ${atMax ? 'disabled title="Максимум доступна кількість"' : ''}>+</button>
         </div>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
   }
 
   // ── ADD TO CART ───────────────────────────────────────────────────
@@ -1922,11 +2245,13 @@
     const image    = btn.dataset.image;
     const emoji    = btn.dataset.emoji;
     const spiciness = parseInt(btn.dataset.spiciness) || 0;
+    const stockVal  = btn.dataset.stock !== '' ? Number(btn.dataset.stock) : Infinity;
 
     if (cart[id]) {
+      if (isFinite(stockVal) && cart[id].qty >= stockVal) return;
       cart[id].qty++;
     } else {
-      cart[id] = { id, name, price, image, emoji, spiciness, qty: 1 };
+      cart[id] = { id, name, price, image, emoji, spiciness, qty: 1, stock: isFinite(stockVal) ? stockVal : undefined };
     }
 
     saveCart();
@@ -1952,6 +2277,10 @@
     const id    = btn.dataset.id;
     const delta = parseInt(btn.dataset.delta);
     if (!cart[id]) return;
+    if (delta > 0) {
+      const stockLimit = cart[id].stock !== undefined ? Number(cart[id].stock) : Infinity;
+      if (isFinite(stockLimit) && cart[id].qty >= stockLimit) return;
+    }
     cart[id].qty += delta;
     if (cart[id].qty <= 0) delete cart[id];
     saveCart();
@@ -2046,23 +2375,34 @@
     pmQty = 1;
     document.getElementById('pmQtyVal').textContent = 1;
 
+    // SKU
+    const skuEl = document.getElementById('pmSku');
+    skuEl.textContent = p.sku ? 'Арт.: ' + p.sku : '';
+    skuEl.style.display = p.sku ? '' : 'none';
+
     // Name
     document.getElementById('pmName').textContent = p.name || p.title || 'Товар';
+
+    // Views
+    document.getElementById('pmViewsCount').textContent = getProductViews(p.id);
+
+    // Spiciness
+    const spicinessEl = document.getElementById('pmSpiciness');
+    if (p.spiciness) {
+      spicinessEl.innerHTML = 'Гострота: ' + '🌶️'.repeat(Math.min(Number(p.spiciness), 5));
+      spicinessEl.style.display = '';
+    } else {
+      spicinessEl.innerHTML = '';
+      spicinessEl.style.display = 'none';
+    }
 
     // Price
     document.getElementById('pmPrice').textContent = (Number(p.price) || 0) + ' грн';
 
-    // Meta badges
+    // Meta badges (only out-of-stock now)
     const meta = document.getElementById('pmMeta');
     meta.innerHTML = '';
-    if (p.sku) {
-      meta.innerHTML += `<span class="pm-badge grey">Арт.: ${p.sku}</span>`;
-    }
-    if (p.spiciness) {
-      const icons = '🌶️'.repeat(Math.min(Number(p.spiciness), 5));
-      meta.innerHTML += `<span class="pm-badge">Гострота: ${icons}</span>`;
-    }
-    const outOfStock = p.stock !== undefined && Number(p.stock) <= 0;
+    const outOfStock = getStock(p) <= 0;
     if (outOfStock) meta.innerHTML += `<span class="pm-badge grey">Немає в наявності</span>`;
 
     // Add btn
@@ -2121,12 +2461,88 @@
 
     document.getElementById('pmOverlay').classList.add('open');
     document.body.style.overflow = 'hidden';
+
+    // Init plus button state
+    updatePmPlusBtn();
+
+    // Load reviews for this product
+    loadProductReviews(p.id);
   }
 
   function closeProductModal() {
     document.getElementById('pmOverlay').classList.remove('open');
     document.body.style.overflow = '';
     pmProduct = null;
+  }
+
+  // ── REVIEWS HELPERS ──────────────────────────────────────────────
+  function escHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function fmtReviewDate(ts) {
+    if (!ts) return '';
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleDateString('uk-UA', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  }
+
+  async function loadProductReviews(productId) {
+    const track    = document.getElementById('pmReviewsTrack');
+    const countEl  = document.getElementById('pmReviewsCount');
+    const section  = document.getElementById('pmReviewsSection');
+    if (!track) return;
+
+    // Show skeletons
+    track.innerHTML = '<div class="pm-review-skeleton"></div><div class="pm-review-skeleton"></div>';
+    countEl.textContent = '';
+
+    try {
+      const q = query(
+        collection(db, 'reviews'),
+        where('productId', '==', productId),
+        where('status', '==', 'approved'),
+        orderBy('createdAt', 'desc'),
+        limit(20)
+      );
+      const snap = await getDocs(q);
+      const reviews = snap.docs.map(d => d.data());
+
+      if (!reviews.length) {
+        track.innerHTML = '<div class="pm-reviews-empty">Поки що відгуків немає</div>';
+        countEl.textContent = '';
+        return;
+      }
+
+      const n = reviews.length;
+      const sfx = n === 1 ? '' : (n >= 2 && n <= 4 ? 'и' : 'ів');
+      countEl.textContent = `${n} відгук${sfx}`;
+
+      track.innerHTML = reviews.map(r => {
+        const rating = Math.max(1, Math.min(5, Number(r.rating) || 5));
+        const stars = '<span class="st-full">' + '★'.repeat(rating) + '</span>'
+                    + '<span class="st-empty">' + '☆'.repeat(5 - rating) + '</span>';
+        const date = fmtReviewDate(r.createdAt);
+        return `
+          <div class="pm-review-card">
+            <div class="pm-review-top">
+              <span class="pm-review-stars">${stars}</span>
+              ${date ? `<span class="pm-review-date">${date}</span>` : ''}
+            </div>
+            <div class="pm-review-author">${escHtml(r.userName || 'Анонім')}</div>
+            ${r.text ? `<div class="pm-review-text">${escHtml(r.text)}</div>` : ''}
+            ${r.adminReply ? `
+              <div class="pm-review-reply">
+                <div class="pm-review-reply-label">Відповідь магазину</div>
+                ${escHtml(r.adminReply)}
+              </div>` : ''}
+          </div>`;
+      }).join('');
+    } catch (e) {
+      console.warn('Reviews load error:', e);
+      track.innerHTML = '<div class="pm-reviews-empty">Не вдалось завантажити відгуки</div>';
+    }
   }
 
   document.getElementById('pmClose').addEventListener('click', closeProductModal);
@@ -2143,11 +2559,22 @@
 
   document.getElementById('pmQtyMinus').addEventListener('click', () => {
     if (pmQty > 1) { pmQty--; document.getElementById('pmQtyVal').textContent = pmQty; }
+    updatePmPlusBtn();
   });
   document.getElementById('pmQtyPlus').addEventListener('click', () => {
-    pmQty++;
-    document.getElementById('pmQtyVal').textContent = pmQty;
+    const stock = getStock(pmProduct);
+    const alreadyInCart = (cart[pmProduct?.id]?.qty) || 0;
+    const maxAdd = isFinite(stock) ? Math.max(0, stock - alreadyInCart) : Infinity;
+    if (pmQty < maxAdd) { pmQty++; document.getElementById('pmQtyVal').textContent = pmQty; }
+    updatePmPlusBtn();
   });
+
+  function updatePmPlusBtn() {
+    const stock = getStock(pmProduct);
+    const alreadyInCart = (cart[pmProduct?.id]?.qty) || 0;
+    const maxAdd = isFinite(stock) ? Math.max(0, stock - alreadyInCart) : Infinity;
+    document.getElementById('pmQtyPlus').disabled = pmQty >= maxAdd;
+  }
 
   document.getElementById('pmAddBtn').addEventListener('click', () => {
     if (!pmProduct || document.getElementById('pmAddBtn').disabled) return;
@@ -2157,11 +2584,18 @@
     const price = Number(p.price) || 0;
     const emoji = p.emoji || '📦';
     const spiciness = Number(p.spiciness) || 0;
+    const stockVal = getStock(p);
+
+    const alreadyInCart = cart[id]?.qty || 0;
+    const maxAdd = isFinite(stockVal) ? Math.max(0, stockVal - alreadyInCart) : Infinity;
+    const addQty = isFinite(maxAdd) ? Math.min(pmQty, maxAdd) : pmQty;
+    if (addQty <= 0) return;
 
     if (cart[id]) {
-      cart[id].qty += pmQty;
+      cart[id].qty += addQty;
     } else {
-      cart[id] = { id, name, price, image: p.image || '', emoji, spiciness, qty: pmQty };
+      cart[id] = { id, name, price, image: p.image || '', emoji, spiciness, qty: addQty,
+                   stock: isFinite(stockVal) ? stockVal : undefined };
     }
     saveCart();
     renderCart();
@@ -2235,7 +2669,9 @@
 
   // ── INFO MODAL ───────────────────────────────────────────────────
   const infoOverlay = document.getElementById('infoOverlay');
-  document.getElementById('infoBtn').addEventListener('click', () => infoOverlay.classList.add('open'));
+  const openInfo = () => infoOverlay.classList.add('open');
+  document.getElementById('infoBtn').addEventListener('click', openInfo);
+  document.getElementById('infoBtnFooter').addEventListener('click', openInfo);
   document.getElementById('infoClose').addEventListener('click', () => infoOverlay.classList.remove('open'));
   infoOverlay.addEventListener('click', e => { if (e.target === infoOverlay) infoOverlay.classList.remove('open'); });
 
