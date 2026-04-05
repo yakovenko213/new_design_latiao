@@ -122,6 +122,22 @@
       background: #fff;
       border-bottom: 1px solid var(--border);
       padding: 0 24px;
+      position: relative;
+    }
+
+    /* scroll-hint fade on right edge */
+    .categories-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 48px;
+      height: 100%;
+      background: linear-gradient(to right, transparent, #fff);
+      pointer-events: none;
+      z-index: 2;
+      opacity: var(--fade-opacity, 1);
+      transition: opacity .2s;
     }
 
     .categories-inner {
@@ -456,6 +472,44 @@
     .checkout-btn:disabled { background: #ccc; cursor: not-allowed; }
     .checkout-btn:not(:disabled) { text-decoration: none; }
 
+    /* ── FREE DELIVERY PROGRESS ── */
+    .delivery-progress {
+      margin-bottom: 14px;
+      display: none;
+    }
+    .delivery-progress.show { display: block; }
+    .delivery-progress-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .delivery-progress-label .dp-highlight {
+      color: var(--red);
+      font-weight: 700;
+    }
+    .delivery-progress-label.done { color: #2e7d32; }
+    .delivery-progress-label.done .dp-highlight { color: #2e7d32; }
+    .delivery-progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .delivery-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--red));
+      border-radius: 10px;
+      transition: width .35s cubic-bezier(.4,0,.2,1);
+    }
+    .delivery-progress-fill.done {
+      background: linear-gradient(90deg, #66bb6a, #2e7d32);
+    }
+
     .card-img-wrap {
       position: relative;
       width: 100%;
@@ -503,6 +557,648 @@
     }
 
     .pop { animation: pop .25s ease; }
+
+    /* ── PRODUCT MODAL ── */
+    .pm-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      z-index: 400;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s;
+    }
+    .pm-overlay.open { opacity: 1; pointer-events: all; }
+
+    .pm-modal {
+      background: #fff;
+      border-radius: var(--radius);
+      border-top: 3px solid var(--red);
+      width: 100%;
+      max-width: 700px;
+      height: 90vh;
+      max-height: 90vh;
+      overflow: hidden;
+      transform: translateY(14px);
+      transition: transform .22s;
+      display: flex;
+      flex-direction: column;
+    }
+    .pm-overlay.open .pm-modal { transform: translateY(0); }
+
+    .pm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 1;
+    }
+    .pm-head-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: .8px;
+    }
+    .pm-close {
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .15s;
+      flex-shrink: 0;
+    }
+    .pm-close:hover { border-color: var(--red); color: var(--red); }
+
+    .pm-body {
+      display: flex;
+      gap: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .pm-gallery {
+      width: 45%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #fff5f5, #ffe8e5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .pm-main-img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: var(--radius);
+      display: block;
+      cursor: zoom-in;
+      transition: opacity .15s;
+    }
+    .pm-main-img:hover { opacity: .9; }
+    .pm-main-emoji {
+      font-size: 80px;
+      aspect-ratio: 1/1;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pm-thumbs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pm-thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color .15s;
+    }
+    .pm-thumb.active, .pm-thumb:hover { border-color: var(--red); }
+
+    .pm-info {
+      flex: 1;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+      overflow-y: auto;
+    }
+
+    .pm-name {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .pm-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pm-badge {
+      background: var(--red-light);
+      border: 1px solid #f5c6c3;
+      color: var(--red-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius);
+    }
+    .pm-badge.grey {
+      background: #f5f5f5;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .pm-price-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pm-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 32px;
+      letter-spacing: .5px;
+      color: var(--text);
+    }
+
+    .pm-qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pm-qty-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .pm-qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pm-qty-btn {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: none;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .15s;
+    }
+    .pm-qty-btn:hover { border-color: var(--red); color: var(--red); }
+    .pm-qty-val {
+      font-size: 17px;
+      font-weight: 700;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .pm-add-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 13px 20px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s, transform .1s;
+      width: 100%;
+    }
+    .pm-add-btn:hover { background: var(--red-dark); }
+    .pm-add-btn:active { transform: scale(.98); }
+    .pm-add-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    /* ── PM DISPATCH BADGE ── */
+    .pm-dispatch-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red-light);
+      border: 1px solid #f5c6c3;
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red-dark);
+      position: relative;
+      overflow: hidden;
+      height: 36px;
+    }
+
+    .pm-dispatch-item {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    .pm-dispatch-item.active { opacity: 1; }
+
+    .pm-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── ACCORDION ── */
+    .pm-accordion {
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .pm-accordion.visible { display: block; }
+    .pm-acc-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--red);
+      transition: color .15s;
+    }
+    .pm-acc-btn:hover { color: var(--red-dark); }
+    .pm-acc-btn.open { border-bottom-color: transparent; }
+    .pm-acc-icon {
+      font-size: 16px;
+      transition: transform .22s;
+      color: var(--muted);
+    }
+    .pm-acc-btn.open .pm-acc-icon { transform: rotate(180deg); }
+    .pm-acc-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .28s ease, padding .28s ease;
+      padding: 0;
+    }
+    .pm-acc-btn.open + .pm-acc-body {
+      max-height: 600px;
+      padding-bottom: 12px;
+    }
+
+    /* ══════════════════════════════════════
+       MOBILE FIRST — max-width: 480px
+    ══════════════════════════════════════ */
+    @media (max-width: 480px) {
+
+      /* Header */
+      header { padding: 0 12px; }
+      .header-inner { height: 54px; gap: 10px; }
+      .logo-text { font-size: 22px; }
+      .logo-fire { font-size: 17px; }
+      .min-order-badge { display: none; }
+      .cart-btn { padding: 7px 11px; font-size: 13px; gap: 6px; }
+      .cart-icon { font-size: 16px; }
+
+      /* Categories */
+      .categories-bar { padding: 0 12px; }
+      .categories-bar::after { width: 40px; }
+      .categories-inner { padding: 10px 0; gap: 7px; }
+      .cat-btn { font-size: 13px; padding: 6px 13px; }
+
+      /* Main */
+      main { padding: 16px 12px 100px; }
+      .section-title { font-size: 18px; margin-bottom: 14px; }
+
+      /* Grid — 2 cols on mobile */
+      .products-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+      /* Card */
+      .card-body { padding: 10px 10px 12px; }
+      .card-name { font-size: 13px; margin-bottom: 10px; }
+      .card-category { font-size: 10px; }
+      .card-price { font-size: 20px; }
+      .add-btn { padding: 8px 10px; font-size: 12px; }
+      .card-desc { display: none; }
+
+      /* Cart drawer — full screen on mobile */
+      .drawer { width: 100vw; border-left: none; border-top: 2px solid var(--red); }
+
+      /* Floating cart button */
+      .cart-btn-float {
+        display: flex;
+      }
+
+      /* Bottom spacing for FAB */
+      footer { padding-bottom: 80px; }
+    }
+
+    /* ── MOBILE INFO TICKER ── */
+    .mobile-info-bar {
+      display: none;
+      background: var(--red-light);
+      border-bottom: 1px solid #f5c6c3;
+      overflow: hidden;
+      height: 34px;
+    }
+
+    @media (max-width: 480px) {
+      .mobile-info-bar { display: block; }
+    }
+
+    .mobile-info-track {
+      display: flex;
+      align-items: center;
+      height: 34px;
+      white-space: nowrap;
+    }
+
+    .mobile-info-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red-dark);
+      padding: 0 18px;
+      position: absolute;
+      width: 100%;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity .4s ease;
+    }
+
+    .mobile-info-item.active {
+      opacity: 1;
+      position: relative;
+    }
+
+    /* Floating cart FAB for mobile */
+    .cart-btn-float {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 150;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 13px 28px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(232,40,26,.35);
+      transition: background .18s, transform .15s, box-shadow .15s;
+      white-space: nowrap;
+    }
+    .cart-btn-float:active { transform: translateX(-50%) scale(.96); }
+    .cart-btn-float .fab-count {
+      background: #fff;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 800;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+    .cart-btn-float.hidden-fab { opacity: 0; pointer-events: none; transform: translateX(-50%) translateY(10px); }
+
+    /* ── PRODUCT MODAL mobile — bottom sheet ── */
+    @media (max-width: 600px) {
+      .pm-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .pm-modal {
+        height: 95dvh;
+        max-height: 95dvh;
+        border-radius: 20px 20px 0 0;
+        border-top: none;
+        transform: translateY(100%);
+        display: flex;
+        flex-direction: column;
+      }
+      .pm-overlay.open .pm-modal { transform: translateY(0); }
+
+      /* drag handle indicator */
+      .pm-modal::before {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 4px;
+        background: #ddd;
+        border-radius: 4px;
+        margin: 10px auto 0;
+        flex-shrink: 0;
+      }
+
+      /* compact header */
+      .pm-head {
+        padding: 10px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .pm-head-title { font-size: 17px; }
+      .pm-close { width: 30px; height: 30px; font-size: 15px; }
+
+      /* single column scroll */
+      .pm-body {
+        flex-direction: column;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        flex: 1;
+      }
+
+      /* gallery — wide image, no padding */
+      .pm-gallery {
+        width: 100%;
+        padding: 0;
+        overflow: hidden;
+        background: linear-gradient(180deg, #fff5f5, #ffe8e5);
+        border-radius: 20px 20px 0 0;
+        box-shadow: 0 4px 20px rgba(232,40,26,.08);
+        flex-shrink: 0;
+      }
+      .pm-main-img {
+        width: 100%;
+        height: auto;
+        max-height: 320px;
+        aspect-ratio: unset;
+        object-fit: contain;
+        object-position: center;
+        border-radius: 0;
+        cursor: zoom-in;
+        display: block;
+        background: #fff5f5;
+      }
+      .pm-main-emoji {
+        aspect-ratio: 1/1;
+        max-height: 280px;
+        font-size: 88px;
+      }
+      .pm-thumbs {
+        padding: 10px 14px 12px;
+        justify-content: flex-start;
+        gap: 8px;
+      }
+      .pm-thumb {
+        width: 56px;
+        height: 56px;
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      /* info */
+      .pm-info {
+        padding: 16px 16px 32px;
+        gap: 12px;
+        overflow: visible;
+      }
+      .pm-name { font-size: 18px; }
+      .pm-price { font-size: 28px; }
+
+      /* bigger tap targets for qty */
+      .pm-qty-btn { width: 40px; height: 40px; font-size: 22px; }
+      .pm-qty-val { font-size: 18px; }
+
+      /* bigger add button */
+      .pm-add-btn {
+        padding: 16px;
+        font-size: 16px;
+        border-radius: 10px;
+        letter-spacing: .3px;
+      }
+
+      /* accordion bigger tap area */
+      .pm-acc-btn { padding: 14px 0; font-size: 13px; }
+      .pm-acc-body { font-size: 14px; }
+    }
+
+    /* ── LIGHTBOX ── */
+    .lb-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.92);
+      z-index: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+    }
+    .lb-overlay.open { opacity: 1; pointer-events: all; }
+    .lb-img {
+      max-width: 100%;
+      max-height: 90vh;
+      object-fit: contain;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 40px rgba(0,0,0,.5);
+      transform: scale(.95);
+      transition: transform .22s;
+      display: block;
+    }
+    .lb-overlay.open .lb-img { transform: scale(1); }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      background: rgba(255,255,255,.15);
+      border: 1.5px solid rgba(255,255,255,.3);
+      border-radius: var(--radius);
+      width: 38px;
+      height: 38px;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s;
+    }
+    .lb-close:hover { background: rgba(255,255,255,.28); }
+    .lb-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,.15);
+      border: 1.5px solid rgba(255,255,255,.3);
+      border-radius: var(--radius);
+      width: 42px;
+      height: 42px;
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .15s;
+      user-select: none;
+    }
+    .lb-arrow:hover { background: rgba(255,255,255,.28); }
+    .lb-prev { left: 16px; }
+    .lb-next { right: 16px; }
+    .lb-arrow.hidden { display: none; }
+    .lb-counter {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,.6);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* ── CUSTOM SCROLLBAR ── */
+    .pm-info::-webkit-scrollbar,
+    .pm-gallery::-webkit-scrollbar,
+    .drawer-body::-webkit-scrollbar {
+      width: 4px;
+    }
+    .pm-info::-webkit-scrollbar-track,
+    .pm-gallery::-webkit-scrollbar-track,
+    .drawer-body::-webkit-scrollbar-track {
+      background: var(--red-light);
+      border-radius: 4px;
+    }
+    .pm-info::-webkit-scrollbar-thumb,
+    .pm-gallery::-webkit-scrollbar-thumb,
+    .drawer-body::-webkit-scrollbar-thumb {
+      background: var(--red);
+      border-radius: 4px;
+    }
+    .pm-info::-webkit-scrollbar-thumb:hover,
+    .pm-gallery::-webkit-scrollbar-thumb:hover,
+    .drawer-body::-webkit-scrollbar-thumb:hover {
+      background: var(--red-dark);
+    }
+    .pm-info { scrollbar-width: thin; scrollbar-color: var(--red) var(--red-light); }
+    .pm-gallery { scrollbar-width: thin; scrollbar-color: var(--red) var(--red-light); }
+    .drawer-body { scrollbar-width: thin; scrollbar-color: var(--red) var(--red-light); }
+
     /* ── FOOTER ── */
     footer {
       text-align: center;
@@ -704,6 +1400,20 @@
   </div>
 </header>
 
+<!-- CART FAB (mobile) -->
+<button class="cart-btn-float hidden-fab" id="cartFab">
+  🛒 Кошик
+  <span class="fab-count" id="fabCount">0</span>
+</button>
+
+<!-- MOBILE INFO TICKER -->
+<div class="mobile-info-bar" id="mobileInfoBar">
+  <div class="mobile-info-track" id="mobileInfoTrack">
+    <div class="mobile-info-item active" id="infoMsg1">⏰ <span id="infoDispatch"></span></div>
+    <div class="mobile-info-item" id="infoMsg2">🛒 Мінімальна сума замовлення — 100 грн</div>
+  </div>
+</div>
+
 <!-- CATEGORIES -->
 <nav class="categories-bar">
   <div class="categories-inner" id="catBar">
@@ -805,6 +1515,72 @@
   Оплата та Доставка
 </button>
 
+<!-- PRODUCT MODAL -->
+<div class="pm-overlay" id="pmOverlay">
+  <div class="pm-modal" id="pmModal">
+    <div class="pm-head">
+      <span class="pm-head-title">Деталі товару</span>
+      <button class="pm-close" id="pmClose">✕</button>
+    </div>
+    <div class="pm-body">
+      <div class="pm-gallery" id="pmGallery">
+        <div class="pm-main-emoji" id="pmMainEmoji" style="display:none">📦</div>
+        <img class="pm-main-img" id="pmMainImg" src="" alt="" style="display:none">
+        <div class="pm-thumbs" id="pmThumbs"></div>
+      </div>
+      <div class="pm-info">
+        <div class="pm-name" id="pmName"></div>
+        <div class="pm-meta" id="pmMeta"></div>
+        <div class="pm-price-row">
+          <span class="pm-price" id="pmPrice"></span>
+        </div>
+        <div class="pm-qty-row">
+          <span class="pm-qty-label">Кількість:</span>
+          <div class="pm-qty-ctrl">
+            <button class="pm-qty-btn" id="pmQtyMinus">−</button>
+            <span class="pm-qty-val" id="pmQtyVal">1</span>
+            <button class="pm-qty-btn" id="pmQtyPlus">+</button>
+          </div>
+        </div>
+        <button class="pm-add-btn" id="pmAddBtn">+ До кошика</button>
+        <div class="pm-dispatch-bar">
+          <div class="pm-dispatch-item active" id="pmDispatchMsg1">⏰ <span id="pmDispatchText"></span></div>
+        </div>
+        <div class="pm-accordion" id="pmDescBlock">
+          <button class="pm-acc-btn" type="button">
+            Опис
+            <span class="pm-acc-icon">▾</span>
+          </button>
+          <div class="pm-acc-body" id="pmDesc"></div>
+        </div>
+        <div class="pm-accordion" id="pmIngrBlock">
+          <button class="pm-acc-btn" type="button">
+            Склад
+            <span class="pm-acc-icon">▾</span>
+          </button>
+          <div class="pm-acc-body" id="pmIngr"></div>
+        </div>
+        <div class="pm-accordion" id="pmSpecsBlock">
+          <button class="pm-acc-btn" type="button">
+            Характеристики
+            <span class="pm-acc-icon">▾</span>
+          </button>
+          <div class="pm-acc-body" id="pmSpecs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb-overlay" id="lbOverlay">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-arrow lb-prev hidden" id="lbPrev">&#8249;</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-arrow lb-next hidden" id="lbNext">&#8250;</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
 <!-- OVERLAY -->
 <div class="overlay" id="overlay"></div>
 
@@ -823,6 +1599,15 @@
     <div id="cartItems"></div>
   </div>
   <div class="drawer-footer">
+    <div class="delivery-progress" id="deliveryProgress">
+      <div class="delivery-progress-label" id="deliveryLabel">
+        <span id="deliveryText">До безкоштовної доставки:</span>
+        <span class="dp-highlight" id="deliveryLeft"></span>
+      </div>
+      <div class="delivery-progress-track">
+        <div class="delivery-progress-fill" id="deliveryFill" style="width:0%"></div>
+      </div>
+    </div>
     <div class="total-row">
       <span class="total-label">Разом:</span>
       <span class="total-sum" id="totalSum">0 грн</span>
@@ -960,7 +1745,7 @@
             ${outOfStock ? '<div class="out-badge">Немає в наявності</div>' : ''}
           </div>
           <div class="card-body">
-            <div class="card-category">${catLabel}${spicinessHtml ? ' · ' + spicinessHtml : ''}</div>
+            ${spicinessHtml ? `<div class="card-category">Гострота: ${spicinessHtml}</div>` : ''}
             <div class="card-name">${name}</div>
             ${p.description ? `<div class="card-desc">${p.description}</div>` : ''}
             <div class="card-footer">
@@ -980,6 +1765,39 @@
         </div>`;
     }).join('');
   }
+
+  // ── MOBILE INFO TICKER ───────────────────────────────────────────
+  (function() {
+    function getDispatchText() {
+      const h = new Date().getHours();
+      const m = new Date().getMinutes();
+      const totalMin = h * 60 + m;
+      if (totalMin < 10 * 60) return 'Найближча відправка сьогодні до 10:00';
+      if (totalMin < 16 * 60) return 'Найближча відправка сьогодні до 16:00';
+      return 'Найближча відправка завтра до 10:00';
+    }
+
+    const dispatchEl = document.getElementById('infoDispatch');
+    if (dispatchEl) dispatchEl.textContent = getDispatchText();
+
+    // Also init modal dispatch badge
+    const pmDispatchEl = document.getElementById('pmDispatchText');
+    if (pmDispatchEl) pmDispatchEl.textContent = getDispatchText();
+
+    const items = [
+      document.getElementById('infoMsg1'),
+      document.getElementById('infoMsg2')
+    ];
+    let current = 0;
+
+    setInterval(() => {
+      items[current].classList.remove('active');
+      current = (current + 1) % items.length;
+      items[current].classList.add('active');
+      if (current === 0 && dispatchEl) dispatchEl.textContent = getDispatchText();
+      if (pmDispatchEl) pmDispatchEl.textContent = getDispatchText();
+    }, 3500);
+  })();
 
   // ── CATEGORY HELPERS ─────────────────────────────────────────────
   function getCategoryLabel(catId) {
@@ -1013,6 +1831,7 @@
   }
 
   function renderCart() {
+    const FREE_DELIVERY = 1100;
     const items    = Object.values(cart);
     const total    = getTotal();
     const qty      = getTotalQty();
@@ -1023,11 +1842,47 @@
     const emptyEl  = document.getElementById('cartEmpty');
     const itemsEl  = document.getElementById('cartItems');
 
+    // Delivery progress
+    const dpEl    = document.getElementById('deliveryProgress');
+    const dpLabel = document.getElementById('deliveryLabel');
+    const dpText  = document.getElementById('deliveryText');
+    const dpLeft  = document.getElementById('deliveryLeft');
+    const dpFill  = document.getElementById('deliveryFill');
+
+    if (items.length > 0) {
+      dpEl.classList.add('show');
+      const pct = Math.min(100, Math.round(total / FREE_DELIVERY * 100));
+      dpFill.style.width = pct + '%';
+      if (total >= FREE_DELIVERY) {
+        dpFill.classList.add('done');
+        dpLabel.classList.add('done');
+        dpText.textContent = '🎉 Безкоштовна доставка!';
+        dpLeft.textContent = '';
+      } else {
+        dpFill.classList.remove('done');
+        dpLabel.classList.remove('done');
+        dpText.textContent = 'До безкоштовної доставки:';
+        dpLeft.textContent = (FREE_DELIVERY - total) + ' грн';
+      }
+    } else {
+      dpEl.classList.remove('show');
+    }
+
     countEl.textContent = qty;
     countEl.classList.toggle('hidden', qty === 0);
     totalEl.textContent = total + ' грн';
     warnEl.classList.toggle('show', items.length > 0 && total < 100);
     checkEl.disabled = total < 100;
+
+    // Sync FAB
+    const fab = document.getElementById('cartFab');
+    const fabCount = document.getElementById('fabCount');
+    if (qty > 0) {
+      fab.classList.remove('hidden-fab');
+      fabCount.textContent = qty;
+    } else {
+      fab.classList.add('hidden-fab');
+    }
 
     if (!items.length) {
       emptyEl.style.display = 'block';
@@ -1116,13 +1971,223 @@
   }
 
   document.getElementById('cartToggle').addEventListener('click', openDrawer);
+  document.getElementById('cartFab').addEventListener('click', openDrawer);
   document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
   document.getElementById('overlay').addEventListener('click', closeDrawer);
 
   // ── CHECKOUT ─────────────────────────────────────────────────────
   document.getElementById('checkoutBtn').addEventListener('click', () => {
     if (getTotal() < 100) { alert('Мінімальна сума замовлення — 100 грн'); return; }
-    window.location.href = 'checkout.html';
+    saveCart();
+    window.location.href = 'chekout.html';
+  });
+
+  // ── LIGHTBOX ─────────────────────────────────────────────────────
+  let lbImages = [];
+  let lbIndex  = 0;
+
+  function openLightbox(images, index) {
+    lbImages = images;
+    lbIndex  = index;
+    showLbImage();
+    document.getElementById('lbOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    document.getElementById('lbOverlay').classList.remove('open');
+    document.body.style.overflow = 'hidden'; // keep product modal scroll locked
+  }
+
+  function showLbImage() {
+    document.getElementById('lbImg').src = lbImages[lbIndex];
+    const multi = lbImages.length > 1;
+    document.getElementById('lbPrev').classList.toggle('hidden', !multi || lbIndex === 0);
+    document.getElementById('lbNext').classList.toggle('hidden', !multi || lbIndex === lbImages.length - 1);
+    document.getElementById('lbCounter').textContent = multi ? `${lbIndex + 1} / ${lbImages.length}` : '';
+  }
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('lbOverlay')) closeLightbox();
+  });
+  document.getElementById('lbPrev').addEventListener('click', e => {
+    e.stopPropagation();
+    if (lbIndex > 0) { lbIndex--; showLbImage(); }
+  });
+  document.getElementById('lbNext').addEventListener('click', e => {
+    e.stopPropagation();
+    if (lbIndex < lbImages.length - 1) { lbIndex++; showLbImage(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lbOverlay').classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft' && lbIndex > 0) { lbIndex--; showLbImage(); }
+    if (e.key === 'ArrowRight' && lbIndex < lbImages.length - 1) { lbIndex++; showLbImage(); }
+  });
+
+  // Open lightbox on main image click
+  document.getElementById('pmMainImg').addEventListener('click', () => {
+    if (!pmProduct) return;
+    const images = Array.isArray(pmProduct.images) && pmProduct.images.length
+      ? pmProduct.images : (pmProduct.image ? [pmProduct.image] : []);
+    if (!images.length) return;
+    const current = document.getElementById('pmMainImg').src;
+    const idx = images.indexOf(current);
+    openLightbox(images, idx >= 0 ? idx : 0);
+  });
+
+  // ── PRODUCT MODAL ────────────────────────────────────────────────
+  let pmQty = 1;
+  let pmProduct = null;
+
+  function openProductModal(p) {
+    pmProduct = p;
+    pmQty = 1;
+    document.getElementById('pmQtyVal').textContent = 1;
+
+    // Name
+    document.getElementById('pmName').textContent = p.name || p.title || 'Товар';
+
+    // Price
+    document.getElementById('pmPrice').textContent = (Number(p.price) || 0) + ' грн';
+
+    // Meta badges
+    const meta = document.getElementById('pmMeta');
+    meta.innerHTML = '';
+    if (p.sku) {
+      meta.innerHTML += `<span class="pm-badge grey">Арт.: ${p.sku}</span>`;
+    }
+    if (p.spiciness) {
+      const icons = '🌶️'.repeat(Math.min(Number(p.spiciness), 5));
+      meta.innerHTML += `<span class="pm-badge">Гострота: ${icons}</span>`;
+    }
+    const outOfStock = p.stock !== undefined && Number(p.stock) <= 0;
+    if (outOfStock) meta.innerHTML += `<span class="pm-badge grey">Немає в наявності</span>`;
+
+    // Add btn
+    const addBtn = document.getElementById('pmAddBtn');
+    addBtn.disabled = outOfStock;
+    addBtn.textContent = outOfStock ? 'Немає в наявності' : '+ До кошика';
+
+    // Gallery
+    const images = Array.isArray(p.images) && p.images.length ? p.images : (p.image ? [p.image] : []);
+    const mainImg = document.getElementById('pmMainImg');
+    const mainEmoji = document.getElementById('pmMainEmoji');
+    const thumbsEl = document.getElementById('pmThumbs');
+    thumbsEl.innerHTML = '';
+
+    if (images.length) {
+      mainImg.src = images[0];
+      mainImg.alt = p.name || '';
+      mainImg.style.display = 'block';
+      mainEmoji.style.display = 'none';
+
+      if (images.length > 1) {
+        images.forEach((url, i) => {
+          const t = document.createElement('img');
+          t.className = 'pm-thumb' + (i === 0 ? ' active' : '');
+          t.src = url;
+          t.addEventListener('click', () => {
+            mainImg.src = url;
+            thumbsEl.querySelectorAll('.pm-thumb').forEach(th => th.classList.remove('active'));
+            t.classList.add('active');
+          });
+          thumbsEl.appendChild(t);
+        });
+      }
+    } else {
+      mainImg.style.display = 'none';
+      mainEmoji.style.display = 'flex';
+      mainEmoji.textContent = p.emoji || '📦';
+    }
+
+    // Accordion sections
+    [['pmDescBlock', 'pmDesc', p.fullDescription || p.description],
+     ['pmIngrBlock', 'pmIngr', p.ingredients],
+     ['pmSpecsBlock', 'pmSpecs', p.specs]
+    ].forEach(([blockId, textId, value]) => {
+      const block = document.getElementById(blockId);
+      const textEl = document.getElementById(textId);
+      const accBtn = block.querySelector('.pm-acc-btn');
+      textEl.textContent = value || '';
+      if (value) {
+        block.classList.add('visible');
+        accBtn.classList.remove('open');
+      } else {
+        block.classList.remove('visible');
+      }
+    });
+
+    document.getElementById('pmOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal() {
+    document.getElementById('pmOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    pmProduct = null;
+  }
+
+  document.getElementById('pmClose').addEventListener('click', closeProductModal);
+  document.getElementById('pmOverlay').addEventListener('click', e => {
+    if (e.target === document.getElementById('pmOverlay')) closeProductModal();
+  });
+
+  // Accordion toggle
+  document.getElementById('pmModal').addEventListener('click', e => {
+    const btn = e.target.closest('.pm-acc-btn');
+    if (!btn) return;
+    btn.classList.toggle('open');
+  });
+
+  document.getElementById('pmQtyMinus').addEventListener('click', () => {
+    if (pmQty > 1) { pmQty--; document.getElementById('pmQtyVal').textContent = pmQty; }
+  });
+  document.getElementById('pmQtyPlus').addEventListener('click', () => {
+    pmQty++;
+    document.getElementById('pmQtyVal').textContent = pmQty;
+  });
+
+  document.getElementById('pmAddBtn').addEventListener('click', () => {
+    if (!pmProduct || document.getElementById('pmAddBtn').disabled) return;
+    const p = pmProduct;
+    const id = p.id;
+    const name = p.name || p.title || 'Товар';
+    const price = Number(p.price) || 0;
+    const emoji = p.emoji || '📦';
+    const spiciness = Number(p.spiciness) || 0;
+
+    if (cart[id]) {
+      cart[id].qty += pmQty;
+    } else {
+      cart[id] = { id, name, price, image: p.image || '', emoji, spiciness, qty: pmQty };
+    }
+    saveCart();
+    renderCart();
+
+    const btn = document.getElementById('pmAddBtn');
+    btn.textContent = '✓ Додано!';
+    btn.style.background = '#16a34a';
+    setTimeout(() => {
+      btn.textContent = '+ До кошика';
+      btn.style.background = '';
+    }, 1000);
+
+    const countEl = document.getElementById('cartCount');
+    countEl.classList.remove('pop');
+    void countEl.offsetWidth;
+    countEl.classList.add('pop');
+  });
+
+  // Open modal on card click (not add-btn)
+  document.getElementById('grid').addEventListener('click', e => {
+    if (e.target.closest('.add-btn')) return;
+    const card = e.target.closest('.product-card');
+    if (!card) return;
+    const id = card.dataset.id;
+    const product = allProducts.find(p => p.id === id);
+    if (product) openProductModal(product);
   });
 
   // ── FILTER ───────────────────────────────────────────────────────
@@ -1155,6 +2220,16 @@
     if (!btn) return;
     location.hash = btn.dataset.cat === 'all' ? '' : btn.dataset.cat;
   });
+
+  // Hide right fade when scrolled to end
+  const catBar = document.getElementById('catBar');
+  catBar.addEventListener('scroll', () => {
+    const bar = catBar.closest('.categories-bar');
+    const atEnd = catBar.scrollLeft + catBar.clientWidth >= catBar.scrollWidth - 4;
+    bar.style.setProperty('--fade-opacity', atEnd ? '0' : '1');
+  });
+  // Apply via CSS custom prop
+  document.querySelector('.categories-bar').style.setProperty('--fade-opacity', '1');
 
   window.addEventListener('hashchange', applyHashFilter);
 
