@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latiao Snack — Гострі снеки з Азії</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #E8281A;
+      --red-dark: #C01F14;
+      --red-light: #fdf2f1;
+      --orange: #F5621A;
+      --text: #1a1a1a;
+      --muted: #6b6b6b;
+      --border: #e8e8e8;
+      --bg: #ffffff;
+      --card-bg: #fafafa;
+      --radius: 5px;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23f0dedd' stroke-width='1.2' stroke-linecap='round'%3E%3C!-- pepper 1 --%3E%3Cellipse cx='24' cy='22' rx='5' ry='9' transform='rotate(-20 24 22)'/%3E%3Cpath d='M24 13 C26 8 30 7 31 5'/%3E%3C!-- pepper 2 --%3E%3Cellipse cx='80' cy='68' rx='5' ry='9' transform='rotate(15 80 68)'/%3E%3Cpath d='M80 59 C82 54 86 53 87 51'/%3E%3C!-- pepper 3 small --%3E%3Cellipse cx='50' cy='100' rx='3.5' ry='6.5' transform='rotate(-35 50 100)'/%3E%3Cpath d='M50 93 C52 89 55 88 56 86'/%3E%3C!-- pepper 4 small --%3E%3Cellipse cx='105' cy='30' rx='3.5' ry='6.5' transform='rotate(30 105 30)'/%3E%3Cpath d='M105 23 C107 19 110 18 111 16'/%3E%3C!-- flame 1 --%3E%3Cpath d='M10 80 C10 74 14 72 13 68 C16 72 14 76 18 78 C16 74 19 70 17 66 C21 71 20 77 22 80 C22 86 16 90 16 90 C10 90 10 84 10 80Z' stroke='%23f5cdc9' stroke-width='1'/%3E%3C!-- flame 2 --%3E%3Cpath d='M90 10 C90 4 94 2 93 -2 C96 2 94 6 98 8 C96 4 99 0 97 -4 C101 1 100 7 102 10 C102 16 96 20 96 20 C90 20 90 14 90 10Z' stroke='%23f5cdc9' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 120px 120px;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 2px solid var(--red);
+      padding: 0 24px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .logo-text span { color: var(--red); }
+
+    .logo-fire { font-size: 20px; }
+
+    .min-order-badge {
+      background: var(--red-light);
+      border: 1px solid #f5c6c3;
+      color: var(--red-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius);
+      white-space: nowrap;
+    }
+
+    .cart-btn {
+      position: relative;
+      background: none;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      transition: border-color .2s, background .2s;
+    }
+
+    .cart-btn:hover { border-color: var(--red); background: var(--red-light); }
+
+    .cart-icon { font-size: 18px; }
+
+    .cart-count {
+      background: var(--red);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .cart-count.hidden { display: none; }
+
+    /* ── CATEGORIES ── */
+    .categories-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+
+    .categories-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      padding: 12px 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .categories-inner::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 7px 16px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all .18s;
+    }
+
+    .cat-btn:hover { border-color: var(--red); color: var(--red); }
+    .cat-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* ── GRID ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1100px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 720px)  { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } }
+    @media (max-width: 460px)  { .products-grid { grid-template-columns: 1fr; } }
+
+    /* ── CARD ── */
+    .product-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 4px 20px rgba(232,40,26,.12);
+      transform: translateY(-2px);
+    }
+
+    .product-card.hidden { display: none; }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe8e5 100%);
+      user-select: none;
+    }
+
+    .card-body {
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-category {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .card-name {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+      flex: 1;
+      margin-bottom: 12px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      color: var(--text);
+      letter-spacing: .5px;
+    }
+
+    .add-btn {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s, transform .1s;
+      white-space: nowrap;
+    }
+
+    .add-btn:hover { background: var(--red-dark); }
+    .add-btn:active { transform: scale(.96); }
+
+    /* ── CART DRAWER ── */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.35);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s;
+    }
+
+    .overlay.open { opacity: 1; pointer-events: all; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 380px;
+      max-width: 100vw;
+      height: 100%;
+      background: #fff;
+      z-index: 201;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform .28s cubic-bezier(.4,0,.2,1);
+      border-left: 2px solid var(--red);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    .close-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      width: 34px;
+      height: 34px;
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .18s;
+    }
+
+    .close-btn:hover { border-color: var(--red); color: var(--red); }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 0;
+      font-size: 15px;
+    }
+
+    .cart-empty-icon { font-size: 48px; margin-bottom: 12px; }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-emoji {
+      font-size: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--red-light);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cart-item-info { flex: 1; min-width: 0; }
+
+    .cart-item-name {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cart-item-price {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      background: none;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: border-color .15s;
+    }
+
+    .qty-btn:hover { border-color: var(--red); color: var(--red); }
+
+    .qty-val {
+      font-size: 15px;
+      font-weight: 700;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .drawer-footer {
+      padding: 16px 20px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .total-label { font-size: 14px; color: var(--muted); font-weight: 600; }
+
+    .total-sum {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: .5px;
+    }
+
+    .min-warn {
+      font-size: 12px;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .min-warn.show { display: block; }
+
+    .checkout-btn {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .18s;
+    }
+
+    .checkout-btn:hover { background: var(--red-dark); }
+    .checkout-btn:disabled { background: #ccc; cursor: not-allowed; }
+    .checkout-btn:not(:disabled) { text-decoration: none; }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+    }
+
+    .card-img-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .out-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0,0,0,.6);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+    }
+
+    .out-of-stock { opacity: .6; }
+    .out-of-stock .add-btn { background: #ccc; cursor: not-allowed; }
+
+    /* ── ADD ANIMATION ── */
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    .pop { animation: pop .25s ease; }
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 20px 24px 32px;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #bbb;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .ig-link:hover { color: var(--muted); }
+
+    /* ── INFO MODAL ── */
+    .info-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.35);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s;
+    }
+
+    .info-modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .info-modal {
+      background: #fff;
+      border-radius: var(--radius);
+      border-top: 3px solid var(--red);
+      width: 100%;
+      max-width: 480px;
+      max-height: 80vh;
+      overflow-y: auto;
+      transform: translateY(12px);
+      transition: transform .22s;
+    }
+
+    .info-modal-overlay.open .info-modal { transform: translateY(0); }
+
+    .info-modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-modal-head h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: .8px;
+    }
+
+    .info-modal-close {
+      background: none;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color .15s;
+      flex-shrink: 0;
+    }
+
+    .info-modal-close:hover { border-color: var(--red); color: var(--red); }
+
+    .info-modal-body { padding: 20px; }
+
+    .info-section { margin-bottom: 22px; }
+    .info-section:last-child { margin-bottom: 0; }
+
+    .info-section h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .info-row:last-child { margin-bottom: 0; }
+
+    .info-icon { flex-shrink: 0; font-size: 15px; margin-top: 1px; }
+
+    /* footer info btn */
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .info-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #bbb;
+      font-family: 'Nunito', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0;
+      transition: color .2s;
+    }
+
+    .info-btn:hover { color: var(--muted); }
+
+    .footer-sep { color: #ddd; font-size: 13px; }
+
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-info-btn { display: none; }
+
+    /* ── SIDE TAB ── */
+    .side-tab {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%) rotate(180deg);
+      z-index: 90;
+      writing-mode: vertical-rl;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-right: none;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 14px 9px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: .4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: -2px 0 8px rgba(0,0,0,.06);
+      transition: color .18s, border-color .18s, box-shadow .18s;
+    }
+
+    .side-tab:hover {
+      color: var(--text);
+      border-color: #ccc;
+      box-shadow: -3px 0 12px rgba(0,0,0,.1);
+    }
+
+    .side-tab-icon {
+      font-size: 14px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <span class="logo-fire">🔥</span>
+      <span class="logo-text">Latiao<span> Snack</span></span>
+    </a>
+    <span class="min-order-badge">Мінімальна сума замовлення — 100 грн</span>
+    <div class="header-right">
+      <button class="cart-btn" id="cartToggle">
+        <span class="cart-icon">🛒</span>
+        Кошик
+        <span class="cart-count hidden" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- CATEGORIES -->
+<nav class="categories-bar">
+  <div class="categories-inner" id="catBar">
+    <button class="cat-btn active" data-cat="all">Усі товари</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <p class="section-title" id="sectionTitle">Усі товари</p>
+
+  <!-- Loading state -->
+  <div id="loadingState" style="text-align:center;padding:60px 0;color:var(--muted)">
+    <div style="font-size:32px;margin-bottom:12px">⏳</div>
+    <div style="font-size:14px;font-weight:600">Завантаження товарів...</div>
+  </div>
+
+  <!-- Error state -->
+  <div id="errorState" style="display:none;text-align:center;padding:60px 0;color:var(--muted)">
+    <div style="font-size:32px;margin-bottom:12px">⚠️</div>
+    <div style="font-size:14px;font-weight:600">Не вдалося завантажити товари</div>
+    <button onclick="loadProducts()" style="margin-top:12px;padding:8px 18px;background:var(--red);color:#fff;border:none;border-radius:var(--radius);font-family:'Nunito',sans-serif;font-weight:700;cursor:pointer;font-size:13px">Спробувати знову</button>
+  </div>
+
+  <div class="products-grid" id="grid" style="display:none"></div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <button class="info-btn" id="infoBtn">Оплата та Доставка</button>
+    <span class="footer-sep">·</span>
+    <a href="https://instagram.com" target="_blank" class="ig-link" title="Ми в Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+      </svg>
+      @latiao_snack
+    </a>
+  </div>
+</footer>
+
+<!-- INFO MODAL -->
+<div class="info-modal-overlay" id="infoOverlay">
+  <div class="info-modal" id="infoModal">
+    <div class="info-modal-head">
+      <h2>Оплата та Доставка</h2>
+      <button class="info-modal-close" id="infoClose">✕</button>
+    </div>
+    <div class="info-modal-body">
+
+      <div class="info-section">
+        <h3>💳 Оплата</h3>
+        <div class="info-row">
+          <span class="info-icon">📲</span>
+          <span>Оплата на карту Monobank або ПриватБанк після підтвердження замовлення</span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">💵</span>
+          <span>Накладений платіж — оплата при отриманні (+ комісія перевізника)</span>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3>🚚 Доставка</h3>
+        <div class="info-row">
+          <span class="info-icon">📦</span>
+          <span>Нова Пошта — по всій Україні, терміни 1–3 дні</span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🏪</span>
+          <span>Укрпошта — доступна як альтернатива</span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <span>Самовивіз — за домовленістю в Telegram або Instagram</span>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h3>ℹ️ Важливо</h3>
+        <div class="info-row">
+          <span class="info-icon">✅</span>
+          <span>Мінімальна сума замовлення — 100 грн</span>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">⏱</span>
+          <span>Замовлення обробляються впродовж 1 робочого дня</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- SIDE TAB -->
+<button class="side-tab" id="infoBtn">
+  <span class="side-tab-icon">📦</span>
+  Оплата та Доставка
+</button>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- CART DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="drawer-title">🛒 Кошик</span>
+    <button class="close-btn" id="closeDrawer">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <div>Кошик порожній</div>
+      <div style="margin-top:6px;font-size:13px;color:#aaa">Додайте щось смачненьке!</div>
+    </div>
+    <div id="cartItems"></div>
+  </div>
+  <div class="drawer-footer">
+    <div class="total-row">
+      <span class="total-label">Разом:</span>
+      <span class="total-sum" id="totalSum">0 грн</span>
+    </div>
+    <div class="min-warn" id="minWarn">⚠ Мінімальна сума замовлення — 100 грн</div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Оформити замовлення</button>
+  </div>
+</div>
+
+<script type="module">
+  // ── FIREBASE ────────────────────────────────────────────────────
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+  import {
+    getFirestore, collection, getDocs, query, where, orderBy
+  } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCS3a6pn2Jok3bM9mSUMiP2DqiHeqrG2R4",
+    authDomain: "my-magazin-81c96.firebaseapp.com",
+    projectId: "my-magazin-81c96",
+    storageBucket: "my-magazin-81c96.firebasestorage.app",
+    messagingSenderId: "441200032717",
+    appId: "1:441200032717:web:a51eb14e5ebb2af7cef35f"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db  = getFirestore(app);
+
+  // ── STATE ────────────────────────────────────────────────────────
+  const cart = {};
+  let allProducts  = [];   // all fetched products
+  let allCategories = [];  // fetched categories
+  let activeFilter = 'all';
+
+  // ── LOAD CATEGORIES ─────────────────────────────────────────────
+  async function loadCategories() {
+    try {
+      const snap = await getDocs(collection(db, 'categories'));
+      allCategories = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .filter(c => c.isActive !== false && c.slug !== 'us-tovari')
+        .sort((a, b) => (a.sortOrder ?? a.order ?? 99) - (b.sortOrder ?? b.order ?? 99));
+
+      buildCategoryBar();
+    } catch (e) {
+      console.warn('Categories load error:', e);
+      // Keep default hardcoded categories from HTML
+    }
+  }
+
+  function buildCategoryBar() {
+    const bar = document.getElementById('catBar');
+    let cats = allCategories;
+
+    // Fallback: derive unique categories from loaded products
+    if (!cats.length && allProducts.length) {
+      const slugSet = new Set();
+      allProducts.forEach(p => {
+        const arr = Array.isArray(p.categories) ? p.categories : [p.category || p.categoryId];
+        arr.forEach(s => s && s !== 'us-tovari' && slugSet.add(s));
+      });
+      cats = [...slugSet].map(s => ({ slug: s, name: s }));
+    }
+
+    bar.innerHTML = `<button class="cat-btn" data-cat="all">Усі товари</button>`;
+    cats.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn';
+      btn.dataset.cat = cat.slug || cat.id;
+      btn.textContent = cat.name || cat.title || cat.slug || cat.id;
+      bar.appendChild(btn);
+    });
+
+    applyHashFilter();
+  }
+
+  // ── LOAD PRODUCTS ────────────────────────────────────────────────
+  window.loadProducts = async function() {
+    document.getElementById('loadingState').style.display = 'block';
+    document.getElementById('errorState').style.display   = 'none';
+    document.getElementById('grid').style.display         = 'none';
+
+    try {
+      const snap = await getDocs(collection(db, 'products'));
+
+      allProducts = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .filter(p => p.isVisible !== false);
+
+      // Sort by sortOrder field if exists
+      allProducts.sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('grid').style.display         = '';
+
+      renderProducts(allProducts);
+    } catch (e) {
+      console.error('Products load error:', e);
+      document.getElementById('loadingState').style.display = 'none';
+      document.getElementById('errorState').style.display   = 'block';
+    }
+  };
+
+  // ── RENDER PRODUCTS ──────────────────────────────────────────────
+  function renderProducts(products) {
+    const grid = document.getElementById('grid');
+
+    if (!products.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)">
+        <div style="font-size:32px;margin-bottom:12px">🔍</div>
+        <div style="font-size:14px;font-weight:600">Товарів не знайдено</div>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = products.map(p => {
+      const name     = p.title || p.name || 'Товар';
+      const price    = Number(p.price) || 0;
+      const catId    = p.category || p.categoryId || '';
+      const catLabel = getCategoryLabel(catId);
+      const outOfStock = p.stock !== undefined && Number(p.stock) <= 0;
+      const spiciness  = p.spiciness || 0;
+      const spicinessHtml = spiciness ? '🌶️'.repeat(Math.min(spiciness, 5)) : '';
+
+      // Image: real photo or emoji fallback
+      const imgHtml = p.image
+        ? `<img src="${p.image}" alt="${name}" class="card-img-photo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">`
+        : '';
+      const emojiHtml = `<div class="card-img" style="${p.image ? 'display:none' : ''}">${p.emoji || getCategoryEmoji(catId)}</div>`;
+
+      return `
+        <div class="product-card ${outOfStock ? 'out-of-stock' : ''}" data-cat="${catId}" data-id="${p.id}">
+          <div class="card-img-wrap">
+            ${imgHtml}${emojiHtml}
+            ${outOfStock ? '<div class="out-badge">Немає в наявності</div>' : ''}
+          </div>
+          <div class="card-body">
+            <div class="card-category">${catLabel}${spicinessHtml ? ' · ' + spicinessHtml : ''}</div>
+            <div class="card-name">${name}</div>
+            ${p.description ? `<div class="card-desc">${p.description}</div>` : ''}
+            <div class="card-footer">
+              <span class="card-price">${price} грн</span>
+              <button class="add-btn"
+                data-id="${p.id}"
+                data-name="${name}"
+                data-price="${price}"
+                data-image="${p.image || ''}"
+                data-emoji="${p.emoji || getCategoryEmoji(catId)}"
+                data-spiciness="${spiciness}"
+                ${outOfStock ? 'disabled' : ''}>
+                ${outOfStock ? 'Немає' : '+ До кошика'}
+              </button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // ── CATEGORY HELPERS ─────────────────────────────────────────────
+  function getCategoryLabel(catId) {
+    const found = allCategories.find(c => (c.slug || c.id) === catId);
+    if (found) return found.name || found.title || catId;
+    // fallback map
+    const map = {
+      mild: 'Негостре латяо', medium: 'Помірно гостре латяо',
+      hot: 'Гостре латяо', buldak: 'Локшина Buldak'
+    };
+    return map[catId] || catId;
+  }
+
+  function getCategoryEmoji(catId) {
+    const map = { mild:'🌿', medium:'🌶️', hot:'🔥', buldak:'🍜' };
+    return map[catId] || '📦';
+  }
+
+  // ── CART ─────────────────────────────────────────────────────────
+  function getTotal()    { return Object.values(cart).reduce((s,i) => s + i.price * i.qty, 0); }
+  function getTotalQty() { return Object.values(cart).reduce((s,i) => s + i.qty, 0); }
+
+  function saveCart() {
+    // Save cart to localStorage for checkout page
+    const items = Object.values(cart).map(i => ({
+      id: i.id, name: i.name, price: i.price,
+      image: i.image, emoji: i.emoji, spiciness: i.spiciness,
+      qty: i.qty, quantity: i.qty
+    }));
+    localStorage.setItem('latiao_cart', JSON.stringify(items));
+  }
+
+  function renderCart() {
+    const items    = Object.values(cart);
+    const total    = getTotal();
+    const qty      = getTotalQty();
+    const countEl  = document.getElementById('cartCount');
+    const totalEl  = document.getElementById('totalSum');
+    const warnEl   = document.getElementById('minWarn');
+    const checkEl  = document.getElementById('checkoutBtn');
+    const emptyEl  = document.getElementById('cartEmpty');
+    const itemsEl  = document.getElementById('cartItems');
+
+    countEl.textContent = qty;
+    countEl.classList.toggle('hidden', qty === 0);
+    totalEl.textContent = total + ' грн';
+    warnEl.classList.toggle('show', items.length > 0 && total < 100);
+    checkEl.disabled = total < 100;
+
+    if (!items.length) {
+      emptyEl.style.display = 'block';
+      itemsEl.innerHTML = '';
+      return;
+    }
+
+    emptyEl.style.display = 'none';
+    itemsEl.innerHTML = items.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-emoji">
+          ${item.image
+            ? `<img src="${item.image}" style="width:100%;height:100%;object-fit:cover;border-radius:4px" onerror="this.style.display='none'">`
+            : item.emoji}
+        </div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">${item.price} грн × ${item.qty} = ${item.price * item.qty} грн</div>
+        </div>
+        <div class="qty-control">
+          <button class="qty-btn" data-id="${item.id}" data-delta="-1">−</button>
+          <span class="qty-val">${item.qty}</span>
+          <button class="qty-btn" data-id="${item.id}" data-delta="1">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── ADD TO CART ───────────────────────────────────────────────────
+  document.getElementById('grid').addEventListener('click', e => {
+    const btn = e.target.closest('.add-btn');
+    if (!btn || btn.disabled) return;
+
+    const id       = btn.dataset.id;
+    const name     = btn.dataset.name;
+    const price    = parseInt(btn.dataset.price);
+    const image    = btn.dataset.image;
+    const emoji    = btn.dataset.emoji;
+    const spiciness = parseInt(btn.dataset.spiciness) || 0;
+
+    if (cart[id]) {
+      cart[id].qty++;
+    } else {
+      cart[id] = { id, name, price, image, emoji, spiciness, qty: 1 };
+    }
+
+    saveCart();
+
+    const countEl = document.getElementById('cartCount');
+    countEl.classList.remove('pop');
+    void countEl.offsetWidth;
+    countEl.classList.add('pop');
+
+    renderCart();
+
+    // Visual feedback on button
+    const orig = btn.textContent;
+    btn.textContent = '✓ Додано';
+    btn.style.background = '#16a34a';
+    setTimeout(() => { btn.textContent = orig; btn.style.background = ''; }, 800);
+  });
+
+  // ── QTY CHANGE IN CART ───────────────────────────────────────────
+  document.getElementById('cartItems').addEventListener('click', e => {
+    const btn = e.target.closest('.qty-btn');
+    if (!btn) return;
+    const id    = btn.dataset.id;
+    const delta = parseInt(btn.dataset.delta);
+    if (!cart[id]) return;
+    cart[id].qty += delta;
+    if (cart[id].qty <= 0) delete cart[id];
+    saveCart();
+    renderCart();
+  });
+
+  // ── DRAWER ───────────────────────────────────────────────────────
+  function openDrawer() {
+    document.getElementById('drawer').classList.add('open');
+    document.getElementById('overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    document.getElementById('drawer').classList.remove('open');
+    document.getElementById('overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.getElementById('cartToggle').addEventListener('click', openDrawer);
+  document.getElementById('closeDrawer').addEventListener('click', closeDrawer);
+  document.getElementById('overlay').addEventListener('click', closeDrawer);
+
+  // ── CHECKOUT ─────────────────────────────────────────────────────
+  document.getElementById('checkoutBtn').addEventListener('click', () => {
+    if (getTotal() < 100) { alert('Мінімальна сума замовлення — 100 грн'); return; }
+    window.location.href = 'checkout.html';
+  });
+
+  // ── FILTER ───────────────────────────────────────────────────────
+  function applyHashFilter() {
+    const hash = location.hash.replace('#', '') || 'all';
+    activeFilter = hash;
+
+    document.querySelectorAll('.cat-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.cat === activeFilter);
+    });
+
+    const activeBtn = document.querySelector(`.cat-btn[data-cat="${activeFilter}"]`);
+    const label = activeBtn ? activeBtn.textContent : 'Усі товари';
+    document.getElementById('sectionTitle').textContent = label;
+
+    if (!allProducts.length) return;
+
+    const filtered = activeFilter === 'all'
+      ? allProducts
+      : allProducts.filter(p => {
+          const cats = Array.isArray(p.categories) ? p.categories : [p.category || p.categoryId];
+          return cats.includes(activeFilter);
+        });
+
+    renderProducts(filtered);
+  }
+
+  document.getElementById('catBar').addEventListener('click', e => {
+    const btn = e.target.closest('.cat-btn');
+    if (!btn) return;
+    location.hash = btn.dataset.cat === 'all' ? '' : btn.dataset.cat;
+  });
+
+  window.addEventListener('hashchange', applyHashFilter);
+
+  // ── INFO MODAL ───────────────────────────────────────────────────
+  const infoOverlay = document.getElementById('infoOverlay');
+  document.getElementById('infoBtn').addEventListener('click', () => infoOverlay.classList.add('open'));
+  document.getElementById('infoClose').addEventListener('click', () => infoOverlay.classList.remove('open'));
+  infoOverlay.addEventListener('click', e => { if (e.target === infoOverlay) infoOverlay.classList.remove('open'); });
+
+  // ── INIT ─────────────────────────────────────────────────────────
+  await loadCategories();
+  await loadProducts();
+  buildCategoryBar();
+</script>
+</body>
+</html>
