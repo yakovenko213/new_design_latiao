@@ -265,6 +265,20 @@
     .add-btn:hover { background: var(--red-dark); }
     .add-btn:active { transform: scale(.96); }
 
+    .out-of-stock-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f2f2f2;
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      white-space: nowrap;
+    }
+
+    .product-card[data-available="false"] {
+      opacity: .72;
+    }
+
     /* ── CART DRAWER ── */
     .overlay {
       position: fixed;
@@ -693,14 +707,14 @@
       </div>
     </div>
 
-    <div class="product-card" data-cat="mild">
+    <div class="product-card" data-cat="mild" data-available="false">
       <div class="card-img">🫘</div>
       <div class="card-body">
         <div class="card-category">Негостре латяо</div>
         <div class="card-name">Латяо з кунжутом</div>
         <div class="card-footer">
           <span class="card-price">50 грн</span>
-          <button class="add-btn" data-name="Латяо з кунжутом" data-price="50" data-emoji="🫘">+ До кошика</button>
+          <span class="out-of-stock-label">Немає в наявності</span>
         </div>
       </div>
     </div>
@@ -730,14 +744,14 @@
       </div>
     </div>
 
-    <div class="product-card" data-cat="medium">
+    <div class="product-card" data-cat="medium" data-available="false">
       <div class="card-img">🧄</div>
       <div class="card-body">
         <div class="card-category">Помірно гостре латяо</div>
         <div class="card-name">Латяо з часником</div>
         <div class="card-footer">
           <span class="card-price">55 грн</span>
-          <button class="add-btn" data-name="Латяо з часником" data-price="55" data-emoji="🧄">+ До кошика</button>
+          <span class="out-of-stock-label">Немає в наявності</span>
         </div>
       </div>
     </div>
@@ -833,8 +847,6 @@
 
 <footer>
   <div class="footer-inner">
-    <button class="info-btn" id="infoBtn">Оплата та Доставка</button>
-    <span class="footer-sep">·</span>
     <a href="https://instagram.com" target="_blank" class="ig-link" title="Ми в Instagram">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="currentColor" stroke-width="1.8"/>
